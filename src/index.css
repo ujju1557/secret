@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #101014;
+  --color-midnight-elevated: #17171d;
+  --color-burgundy: #542b3a;
+  --color-burgundy-deep: #3d1e2a;
+  --color-warm-beige: #e9dccb;
+  --color-soft-paper: #f4ece1;
+  --color-muted-gold: #c5a46d;
+  --color-soft-white: #f8f5f0;
+
+  --font-serif-editorial: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans-clean: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #101014;
+    color: #f8f5f0;
+    font-family: var(--font-sans-clean);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-hindi {
+  font-family: var(--font-devanagari);
+}
+
+.text-balance-heading {
+  text-wrap: balance;
+}
+
+/* Subtle organic paper/film grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(233, 220, 203, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Refined scroll reveal animations (compositor-only) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Smooth modal entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom warm focus ring */
+*:focus-visible {
+  outline: 2px solid #c5a46d;
+  outline-offset: 2px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Feelopedia by Aarush",
+  "description": "Feelings That Speak Louder Than Words. Official digital home for Hindi poetry, emotional storytelling, and soulful shorts by Feelopedia by Aarush.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
